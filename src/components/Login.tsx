@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../stores/authStore";
 import PasswordStrength from "./PasswordStrength";
+import { invoke } from "@tauri-apps/api/core";
 
 function validatePassword(pw: string): boolean {
   return (
@@ -18,6 +19,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [isRegister, setIsRegister] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const login = useAuthStore((s) => s.login);
   const navigate = useNavigate();
 
@@ -32,8 +34,8 @@ export default function Login() {
       return;
     }
 
+    setLoading(true);
     try {
-      const { invoke } = await import("@tauri-apps/api/core");
       if (isRegister) {
         await invoke("register", { username: username.trim(), password });
       }
@@ -45,6 +47,8 @@ export default function Login() {
       navigate("/app");
     } catch (e: unknown) {
       setError(typeof e === "string" ? e : (e as Error).message || "操作失败");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -52,7 +56,7 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-800">
       <div className="w-full max-w-sm p-8 bg-gray-800/50 rounded-xl border border-gray-700 shadow-2xl">
         <h1 className="text-2xl font-bold text-center mb-6 text-white">
-          轻量记事本
+          AiNote
         </h1>
 
         <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
@@ -82,9 +86,10 @@ export default function Login() {
 
           <button
             onClick={handleSubmit}
-            className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
+            disabled={loading}
+            className="w-full py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg font-medium transition-colors"
           >
-            {isRegister ? "注册" : "登录"}
+            {loading ? "请稍候..." : (isRegister ? "注册" : "登录")}
           </button>
 
           <div className="text-center">

@@ -1,8 +1,7 @@
 import { useAuthStore } from "../stores/authStore";
 import { useThemeStore, Theme } from "../stores/themeStore";
 import { useNavigate } from "react-router-dom";
-import CollectionList from "./CollectionList";
-import FileTree from "./FileTree";
+import Sidebar from "./Sidebar";
 import Editor from "./Editor";
 
 export default function MainLayout() {
@@ -29,7 +28,7 @@ export default function MainLayout() {
   return (
     <div className={`h-screen flex flex-col ${isDark ? "bg-gray-900 text-gray-100" : theme === "light" ? "bg-white text-gray-900" : "bg-amber-50 text-amber-950"}`}>
       <header className={`h-10 flex items-center justify-between px-3 ${headerBg} border-b ${headerBorder} shrink-0`}>
-        <h1 className="text-sm font-semibold">轻量记事本</h1>
+        <h1 className="text-sm font-semibold">AiNote</h1>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-0.5 mr-2">
             {themeOptions.map((t) => (
@@ -55,11 +54,8 @@ export default function MainLayout() {
       </header>
 
       <div className="flex flex-1 overflow-hidden">
-        <aside className={`w-48 ${isDark ? "bg-gray-800/50" : theme === "light" ? "bg-gray-50" : "bg-amber-100/50"} border-r ${headerBorder} flex flex-col shrink-0`}>
-          <CollectionList />
-        </aside>
-        <aside className={`w-44 ${isDark ? "bg-gray-800/30" : theme === "light" ? "bg-gray-50/50" : "bg-amber-100/30"} border-r ${headerBorder} flex flex-col shrink-0`}>
-          <FileTree />
+        <aside className={`w-52 ${isDark ? "bg-gray-800/50" : theme === "light" ? "bg-gray-50" : "bg-amber-100/50"} border-r ${headerBorder} flex flex-col shrink-0`}>
+          <Sidebar />
         </aside>
         <main className="flex-1 flex flex-col overflow-hidden">
           <Editor />
